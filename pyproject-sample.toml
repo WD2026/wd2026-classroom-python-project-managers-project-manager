@@ -1,0 +1,39 @@
+# Example of pyproject.toml
+
+[build-system]
+# This is for PDM as builder 
+requires = ["pdm-backend"]
+build-backend = "pdm.backend"
+
+[project]
+name = "todo-service"
+version = "0.1.0"
+description = "Todo REST service with FastAPI and structured logging"
+authors = [{ name = "Your Name", email = "you@ku.th" }]
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+dependencies = [
+    "fastapi",
+    "pydantic",
+    "python-decouple",
+    "structlog",
+    "uvicorn[standard]"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pip-audit"
+]
+
+
+# Optional: configure structlog for JSON logging
+# This can be done in Python code (logging_config.py),
+# which may be better.
+[tool.structlog]
+processors = [
+    "structlog.processors.TimeStamper(fmt='iso')",
+    "structlog.processors.JSONRenderer()"
+]

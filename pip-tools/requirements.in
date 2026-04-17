@@ -1,0 +1,14 @@
+# Unversioned requirements for todo service
+# This is the input for pip-tools. 
+# Create requirements.txt using:
+# pip-compile requirements.in
+# Options:    --upgrade         upgrade package versions in requirements.txt
+#             --generate-hashes include package hashes
+# TODO After trying "pip-audit", remove the version restriction < 0.120
+fastapi < 0.120.0
+pydantic
+# to access environment data
+python-decouple
+# for structured logging using JSON
+structlog
+uvicorn
